@@ -35,3 +35,4 @@ build() {
 
 build intro         # the original: letters rise, swoosh draws
 build intro-liquid  # strokes, a ring and bars sweep through; dots drop and burst into the letters
+build intro-liquid-after  # after the intro: idle loop, hover and scroll segments, by comp marker
