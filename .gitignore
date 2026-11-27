@@ -37,3 +37,6 @@ next-env.d.ts
 
 # project idx
 /.idx
+# EffectCraft project, rebuilt from animations/*.jsx by animations/build.sh
+/animations/*.ecproj
+/animations/.*.ecproj.lock

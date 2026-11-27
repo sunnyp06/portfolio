@@ -1,7 +1,6 @@
+import KineticIntro from "@/components/KineticIntro";
 import SkillsGrid from "@/components/SkillsGrid";
-import { headingMinHeight } from "@/theme";
 import { Container, Stack, Typography } from "@mui/material";
-import { Typewriter } from "nextjs-simple-typewriter";
 import Projects from "./projects/Projects";
 
 export default function Home() {
@@ -14,9 +13,7 @@ export default function Home() {
         }}
       >
         <Stack spacing={2}>
-          <Typography variant="h1" align="center" minHeight={headingMinHeight}>
-            <Typewriter words={["Hi, I'm Sunny."]} typeSpeed={70}></Typewriter>
-          </Typography>
+          <KineticIntro />
           <Typography variant="h4" align="center">
             A Product-minded Full Stack Developer.
           </Typography>
