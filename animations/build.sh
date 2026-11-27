@@ -1,11 +1,24 @@
 #!/usr/bin/env bash
 # Rebuild src/animations/*.json from animations/*.jsx with EffectCraft's CLI
 # (https://github.com/storytold/effectcraft; macOS builds on its releases page).
-# The heading font has to be installed for the CLI to shape it: Montserrat, from Google Fonts.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cli=${EFFECTCRAFT_CLI:-effectcraft-cli}
 mkdir -p src/animations
+
+# The CLI shapes text with installed fonts and silently falls back without them, so install
+# the heading's from Google Fonts when it's missing. font FAMILY URL FILE
+font() {
+  has() { "$cli" exec text.fonts --params "{\"query\":\"$1\",\"rescan\":true}" --empty --json | grep -q "\"family\":\"$1\""; }
+  has "$1" && return
+  local dir=~/.local/share/fonts
+  [[ $(uname) == Darwin ]] && dir=~/Library/Fonts
+  mkdir -p "$dir"
+  curl -fsSL -o "$dir/$3" "$2"
+  has "$1" || { echo "build.sh: installed $3 into $dir but EffectCraft doesn't see $1" >&2; exit 1; }
+  echo "installed $1 into $dir"
+}
+font Montserrat 'https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf' 'Montserrat[wght].ttf'
 
 # build NAME: animations/NAME.jsx -> src/animations/NAME.json. Each comp is "Intro"
 # with a gradient-stroked "swoosh" layer under "Sunny".
