@@ -1,7 +1,7 @@
 "use client";
 import { Box, Typography } from "@mui/material";
 import { useEffect, useRef } from "react";
-import intro from "@/animations/intro.json";
+import intro from "@/animations/intro-liquid.json";
 
 const TEXT = "Hi, I'm Sunny.";
 const visuallyHidden = {
@@ -12,7 +12,7 @@ const visuallyHidden = {
   clip: "rect(0 0 0 0)",
   whiteSpace: "nowrap",
 } as const;
-// The comp is 2x the 96px heading it replaces; see animations/intro.jsx.
+// The comp is 2x the 96px heading it replaces; see animations/intro-liquid.jsx.
 const WIDTH = intro.w / 2;
 
 export default function KineticIntro() {
