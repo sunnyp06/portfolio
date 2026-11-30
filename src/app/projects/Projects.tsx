@@ -16,9 +16,9 @@ function Projects() {
         {Object.values(projectCardConfig).map((config) => (
           <Grid2 key={config.id} xs={12} sm={6} md={4}>
             <CardAnimatedToModal
-              id={config.id}
-              PreviewCard={() => <PreviewCard {...config.previewCard} />}
-              ModalCard={({ fullScreen, handleClose }) => (
+              label={config.modalCard.title}
+              preview={<PreviewCard {...config.previewCard} />}
+              renderModal={({ fullScreen, handleClose }) => (
                 <ModalCard
                   {...config.modalCard}
                   fullScreen={fullScreen}

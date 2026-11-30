@@ -27,7 +27,8 @@ const ModalCard: React.FC<ModalCardProps> = ({
   fullScreen,
   handleClose,
 }) => (
-  <Card variant="outlined">
+  // The animated surface around it is the card, so no border or radius of its own.
+  <Card elevation={0} sx={{ borderRadius: 0 }}>
     <Box>
       <Box
         sx={{
